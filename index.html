@@ -272,6 +272,25 @@ html[data-theme="light"] .atags a:hover,html[data-theme="light"] .chip:hover,htm
 #e-body{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.5;tab-size:2}
 .po-o{margin:6px 0}.po-bar{display:inline-block;width:120px;height:8px;background:#222;vertical-align:middle}.po-bar i{display:block;height:100%;background:#f0c020}.mini.on{background:#e8e8e8;color:#000}
 .home-live{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin:24px auto 0;max-width:1100px;padding:0 14px}.home-live .box{margin:0}
+/* ===== Праздничное оформление ===== */
+#holiday{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+#holiday .fall{position:absolute;top:0;color:#fff;opacity:.85;will-change:transform;animation:hfall linear infinite}
+@keyframes hfall{from{transform:translate3d(0,-10vh,0)}to{transform:translate3d(var(--dx,20px),112vh,0)}}
+#holiday .rise{position:absolute;bottom:-6vh;will-change:transform;animation:hrise linear infinite}
+@keyframes hrise{from{transform:translate3d(0,0,0);opacity:0}10%{opacity:.8}to{transform:translate3d(var(--dx,20px),-112vh,0);opacity:0}}
+#holiday .bat{position:absolute;left:-8vw;font-size:22px;animation:hbat linear infinite}
+@keyframes hbat{from{transform:translate3d(0,0,0)}25%{transform:translate3d(28vw,26px,0)}50%{transform:translate3d(56vw,-8px,0)}75%{transform:translate3d(84vw,30px,0)}to{transform:translate3d(116vw,0,0)}}
+#holiday .corner{position:absolute;right:10px;bottom:0;width:112px;filter:drop-shadow(0 2px 4px rgba(0,0,0,.45))}
+#holiday .web{position:absolute;left:0;top:var(--hdr);width:120px;opacity:.7}
+#holiday .garland{position:absolute;left:0;right:0;top:var(--hdr);height:34px;display:flex;justify-content:space-around}
+#holiday .garland i{position:relative;flex:1;max-width:60px;height:34px}
+#holiday .garland i::before{content:"";position:absolute;top:-6px;left:-50%;width:100%;height:12px;border-bottom:2px solid #555;border-radius:0 0 50% 50%}
+#holiday .garland i::after{content:"";position:absolute;top:5px;left:50%;margin-left:-5px;width:10px;height:15px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;background:var(--c);box-shadow:0 0 9px 2px var(--c);animation:htw 1.8s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes htw{0%,100%{opacity:1}50%{opacity:.28}}
+#holiday .glow{position:absolute;left:0;right:0;bottom:0;height:90px;background:radial-gradient(ellipse at 50% 100%,rgba(255,120,0,.28),rgba(0,0,0,0) 70%)}
+html[data-theme="light"] #holiday .fall.flake{color:#8aa4bb;text-shadow:0 0 2px #fff}
+@media(max-width:700px){#holiday .corner{width:72px;right:4px}#holiday .web{width:80px}}
+@media(prefers-reduced-motion:reduce){#holiday .fall,#holiday .rise,#holiday .bat,#holiday .garland i::after{animation:none}}
 </style>
 </head>
 <body>
@@ -330,6 +349,7 @@ html[data-theme="light"] .atags a:hover,html[data-theme="light"] .chip:hover,htm
     <button class="nav-item" data-page="license">Лицензия</button>
     <div class="nav-sep"></div>
     <button class="nav-item" id="theme-btn" type="button" onclick="toggleTheme()">☀ Дневная тема</button>
+    <button class="nav-item" id="hol-btn" type="button" style="display:none"></button>
   </nav>
 
   <main id="content">
@@ -1633,6 +1653,44 @@ function route(){
 })();
 /* страховка: загрузчик не должен зависать */
 setTimeout(function(){var l=document.getElementById('loader');if(l&&l.style.display!=='none'){l.classList.add('out');l.style.display='none';document.getElementById('site').classList.add('visible')}},4000);
+</script>
+<script>
+/* Праздничное оформление: включается само по датам. Проверка: добавьте к адресу ?holiday=newyear, halloween или valentine; ?holiday=off отключает. */
+(function(){
+  var SNOWMAN='<svg class="corner" viewBox="0 0 120 170" aria-hidden="true"><ellipse cx="60" cy="130" rx="38" ry="36" fill="#f4f8fb" stroke="#9fb3c4" stroke-width="2"/><circle cx="60" cy="76" r="26" fill="#f4f8fb" stroke="#9fb3c4" stroke-width="2"/><circle cx="60" cy="40" r="19" fill="#f4f8fb" stroke="#9fb3c4" stroke-width="2"/><path d="M36 80 L10 60 M84 80 L110 56" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round"/><rect x="44" y="12" width="32" height="14" fill="#34495e" stroke="#aab7c4" stroke-width="1.5"/><rect x="38" y="24" width="44" height="5" rx="2" fill="#34495e" stroke="#aab7c4" stroke-width="1.5"/><rect x="44" y="20" width="32" height="4" fill="#c0392b"/><circle cx="53" cy="37" r="2.2" fill="#222"/><circle cx="67" cy="37" r="2.2" fill="#222"/><path d="M60 42 L77 46 L60 48Z" fill="#e67e22"/><path d="M52 50 Q60 56 68 50" stroke="#222" stroke-width="1.6" fill="none"/><path d="M40 58 Q60 70 80 58 L80 66 Q60 78 40 66Z" fill="#c0392b"/><rect x="70" y="64" width="9" height="26" rx="3" fill="#c0392b"/><circle cx="60" cy="86" r="2.6" fill="#222"/><circle cx="60" cy="100" r="2.6" fill="#222"/><circle cx="60" cy="122" r="2.6" fill="#222"/><circle cx="60" cy="138" r="2.6" fill="#222"/></svg>';
+  var PUMPKIN='<svg class="corner" viewBox="0 0 120 110" aria-hidden="true"><path d="M58 18 Q60 4 72 2" stroke="#4a6b2a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="64" rx="30" ry="38" fill="#d35400"/><ellipse cx="82" cy="64" rx="30" ry="38" fill="#d35400"/><ellipse cx="60" cy="64" rx="30" ry="40" fill="#e67e22"/><path d="M38 52 L50 62 L30 64Z M82 52 L70 62 L90 64Z" fill="#2b1500"/><path d="M60 68 L54 78 L66 78Z" fill="#2b1500"/><path d="M34 82 Q60 104 86 82 L78 80 L70 88 L60 82 L50 88 L42 80Z" fill="#2b1500"/></svg>';
+  var HEART='<svg class="corner" viewBox="0 0 100 90" aria-hidden="true" style="width:84px"><path d="M50 84 C10 56 2 30 18 14 C32 2 46 12 50 24 C54 12 68 2 82 14 C98 30 90 56 50 84Z" fill="#c0392b" stroke="#7b241c" stroke-width="2"/><path d="M26 26 Q30 18 38 20" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".6"/></svg>';
+  var WEB='<svg class="web" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="#bbb" stroke-width="1"><path d="M0 0 L120 0 M0 0 L0 120 M0 0 L100 100 M0 0 L118 50 M0 0 L50 118"/><path d="M24 0 Q20 20 0 24 M52 0 Q44 44 0 52 M82 0 Q68 68 0 82 M112 0 Q92 92 0 112"/></svg>';
+  var HOL=[
+    {id:'newyear',em:'❄',from:[12,15],to:[1,31]},
+    {id:'valentine',em:'♥',from:[2,10],to:[2,14]},
+    {id:'halloween',em:'🎃',from:[10,24],to:[11,1]}
+  ];
+  function inRange(x,d){var k=(d.getMonth()+1)*100+d.getDate(),a=x.from[0]*100+x.from[1],b=x.to[0]*100+x.to[1];return a<=b?(k>=a&&k<=b):(k>=a||k<=b)}
+  var q=(location.search.match(/[?&]holiday=([a-z]+)/)||[])[1],cur=null;
+  if(q!=='off'){cur=q?(HOL.filter(function(x){return x.id===q})[0]||null):(HOL.filter(function(x){return inRange(x,new Date())})[0]||null)}
+  if(!cur)return;
+  var btn=document.getElementById('hol-btn'),root=null,calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function isOff(){if(q&&q!=='off')return false;try{return localStorage.getItem('holiday_off')==='1'}catch(e){return false}}
+  function rnd(a,b){return a+Math.random()*(b-a)}
+  function spawn(n,ch,cls,cssx){var o='';for(var i=0;i<n;i++){var s=rnd(10,22),dur=rnd(9,20);
+    o+='<span class="'+cls+'" style="left:'+rnd(0,100).toFixed(1)+'%;font-size:'+s.toFixed(0)+'px;animation-duration:'+dur.toFixed(1)+'s;animation-delay:-'+rnd(0,dur).toFixed(1)+'s;--dx:'+rnd(-60,60).toFixed(0)+'px;'+(cssx||'')+'">'+ch+'</span>'}return o}
+  function garland(){var n=Math.max(8,Math.ceil(window.innerWidth/52)),C=['#e74c3c','#f1c40f','#2ecc71','#3498db','#e67e22'],o='<div class="garland">';
+    for(var i=0;i<n;i++)o+='<i style="--c:'+C[i%C.length]+';--d:'+((i%5)*0.35).toFixed(2)+'s"></i>';return o+'</div>'}
+  function build(){
+    if(root)root.remove();root=null;
+    if(isOff()){if(btn)btn.textContent=cur.em+' Праздничное оформление: выкл';return}
+    var h='';
+    if(cur.id==='newyear')h=garland()+(calm?'':spawn(26,'❄','fall flake'))+SNOWMAN;
+    else if(cur.id==='halloween')h='<div class="glow"></div>'+WEB+(calm?'':'<span class="bat" style="top:9vh;animation-duration:19s">🦇</span><span class="bat" style="top:17vh;animation-duration:26s;animation-delay:-9s">🦇</span><span class="bat" style="top:5vh;animation-duration:23s;animation-delay:-15s;font-size:16px">🦇</span>')+PUMPKIN;
+    else if(cur.id==='valentine')h=(calm?'':spawn(16,'♥','rise','color:#e0476a;'))+HEART;
+    root=document.createElement('div');root.id='holiday';root.setAttribute('aria-hidden','true');root.innerHTML=h;document.body.appendChild(root);
+    if(btn)btn.textContent=cur.em+' Праздничное оформление: вкл';
+  }
+  if(btn){btn.style.display='block';btn.onclick=function(){try{localStorage.setItem('holiday_off',isOff()?'0':'1')}catch(e){}build()}}
+  build();
+  var rt;window.addEventListener('resize',function(){if(cur.id!=='newyear'||isOff())return;clearTimeout(rt);rt=setTimeout(build,300)});
+})();
 </script>
 </body>
 </html>
