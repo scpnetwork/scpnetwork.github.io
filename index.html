@@ -247,6 +247,10 @@ html[data-theme="light"] .df.gap{color:#999}
 .atags{margin-top:10px;color:#bbb}.atags a,.chip{display:inline-block;border:1px solid var(--line-hi);padding:0 8px;margin:3px 6px 3px 0;font-size:13px;color:var(--text);text-decoration:none;cursor:pointer}
 .atags a:hover,.chip:hover,.chip.on{background:#fff;color:#000}.chip.pin::before{content:"★ ";color:#e0a800}.chip small{opacity:.7}
 .snip{color:var(--muted);font-size:13px;margin:0 0 8px 18px}.snip mark{background:#555;color:#fff;padding:0 2px}
+.hubs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:8px}
+.hub-card{display:block;border:1px solid var(--line-hi);padding:10px 12px;color:var(--text);text-decoration:none}
+.hub-card:hover{background:#fff;color:#000}.hub-card b{display:block;margin-bottom:2px}.hub-card small{color:var(--muted)}.hub-card:hover small{color:#333}
+html[data-theme="light"] .hub-card:hover{background:#555;color:#fff}html[data-theme="light"] .hub-card:hover small{color:#ddd}
 .tg-cat summary{cursor:pointer;margin:6px 0}#tg-filter{width:100%;margin:6px 0}
 .news-i{border-top:1px solid var(--line);padding:10px 0}.news-i:first-child{border-top:0}
 html[data-theme="light"] .atags a:hover,html[data-theme="light"] .chip:hover,html[data-theme="light"] .chip.on{background:#555;color:#fff}html[data-theme="light"] .snip mark{background:#ffe58a;color:#000}
@@ -1547,6 +1551,8 @@ async function homeLive(){
   if(d.polls.length)h+=box('Идущие опросы','<ul class="alist">'+d.polls.map(function(p){return'<li><a href="#" data-page="hubs">'+esc(p.title)+'</a> <span class="dt">до '+dstr(p.ends_at)+'</span></li>'}).join('')+'</ul>');
   h+=box('Случайная статья','<p>Не знаете, с чего начать? Откройте любую статью архива.</p><button class="mini" data-rand="1">Случайная статья</button><p class="dt">В архиве: статей — '+d.stats.articles+', участников — '+d.stats.users+'</p>');
   host.innerHTML=h;
+  var hb=await api('hubs_public');
+  if(hb.ok&&hb.hubs.length){host.insertAdjacentHTML('afterbegin',box('Хабы','<div class="hubs-grid">'+hb.hubs.map(function(x){return'<a class="hub-card" href="/'+esc(x.slug)+'" data-slug="'+esc(x.slug)+'"><b>'+esc(x.title)+'</b><small>'+(x.hub_code?esc(x.hub_code)+' · ':'')+'объектов: '+x.count+'</small></a>'}).join('')+'</div><p><a href="#" data-page="hubs">Все хабы и опросы</a></p>'));host.firstElementChild.style.gridColumn='1/-1'}
   var nw=await api('news_list',{limit:3});
   if(nw.ok&&nw.news.length){host.insertAdjacentHTML('afterbegin',box('Новости проекта',nw.news.map(function(n){return'<div class="news-i"><b>'+esc(n.title)+'</b> <span class="dt">'+dstr(n.created_at)+'</span><div>'+esc(n.body.length>240?n.body.slice(0,240)+'…':n.body)+'</div></div>'}).join('')+'<p><a href="#" data-page="news">Все новости</a></p>'));host.firstElementChild.style.gridColumn='1/-1'}
 }
