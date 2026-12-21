@@ -247,6 +247,7 @@ html[data-theme="light"] .df.gap{color:#999}
 .atags{margin-top:10px;color:#bbb}.atags a,.chip{display:inline-block;border:1px solid var(--line-hi);padding:0 8px;margin:3px 6px 3px 0;font-size:13px;color:var(--text);text-decoration:none;cursor:pointer}
 .atags a:hover,.chip:hover,.chip.on{background:#fff;color:#000}.chip.pin::before{content:"★ ";color:#e0a800}.chip small{opacity:.7}
 .snip{color:var(--muted);font-size:13px;margin:0 0 8px 18px}.snip mark{background:#555;color:#fff;padding:0 2px}
+.chip.dim{opacity:.5}
 .hubs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:8px}
 .hub-card{display:block;border:1px solid var(--line-hi);padding:10px 12px;color:var(--text);text-decoration:none}
 .hub-card:hover{background:#fff;color:#000}.hub-card b{display:block;margin-bottom:2px}.hub-card small{color:var(--muted)}.hub-card:hover small{color:#333}
@@ -1548,11 +1549,21 @@ async function homeLive(){
   var box=function(t,b){return'<div class="box"><h2>'+t+'</h2><div class="in">'+b+'</div></div>'};
   var h=box('Последние публикации',d.latest.length?'<ul class="alist">'+d.latest.map(function(a){return it(a,esc(KIND_RU[a.kind]||'')+' · '+(a.published_at||'').slice(0,10)+(a.author_name?' · '+esc(a.author_name):''))}).join('')+'</ul>':'<p class="cm-hint">Пока нет публикаций.</p>');
   h+=box('Лучшие по рейтингу',d.top.length?'<ul class="alist">'+d.top.map(function(a){return it(a,'★ '+a.avg.toFixed(1)+' ('+a.n+')')}).join('')+'</ul>':'<p class="cm-hint">Оценок пока нет.</p>');
-  if(d.polls.length)h+=box('Идущие опросы','<ul class="alist">'+d.polls.map(function(p){return'<li><a href="#" data-page="hubs">'+esc(p.title)+'</a> <span class="dt">до '+dstr(p.ends_at)+'</span></li>'}).join('')+'</ul>');
   h+=box('Случайная статья','<p>Не знаете, с чего начать? Откройте любую статью архива.</p><button class="mini" data-rand="1">Случайная статья</button><p class="dt">В архиве: статей — '+d.stats.articles+', участников — '+d.stats.users+'</p>');
   host.innerHTML=h;
+  var top=function(html){host.insertAdjacentHTML('afterbegin',html);host.firstElementChild.style.gridColumn='1/-1'};
+  var tg=await api('tags_list');
+  if(tg.ok&&tg.tags.length){
+    var cl=function(x){return'<a href="/t/'+encodeURIComponent(x.tag)+'" class="chip'+(x.n?'':' dim')+'" data-tag="'+esc(x.tag)+'"'+(x.note?' title="'+esc(x.note)+'"':'')+'>#'+esc(x.tag)+(x.n?' <small>'+x.n+'</small>':'')+'</a>'};
+    var grp=function(title,cat){var l=tg.tags.filter(function(x){return x.official&&x.category===cat});return l.length?'<p><span class="cm-hint">'+title+':</span> '+l.map(cl).join('')+'</p>':''};
+    var pop=tg.tags.filter(function(x){return x.n}).sort(function(a,b){return b.n-a.n}).slice(0,15);
+    var tb=grp('Классы объектов','Класс объекта')+grp('Основные свойства','Основные свойства')+grp('Жанры','Жанры')+(pop.length?'<p><span class="cm-hint">Популярные:</span> '+pop.map(cl).join('')+'</p>':'');
+    if(tb)top(box('Теги',tb));
+  }
   var hb=await api('hubs_public');
   if(hb.ok&&hb.hubs.length){host.insertAdjacentHTML('afterbegin',box('Хабы','<div class="hubs-grid">'+hb.hubs.map(function(x){return'<a class="hub-card" href="/'+esc(x.slug)+'" data-slug="'+esc(x.slug)+'"><b>'+esc(x.title)+'</b><small>'+(x.hub_code?esc(x.hub_code)+' · ':'')+'объектов: '+x.count+'</small></a>'}).join('')+'</div><p><a href="#" data-page="hubs">Все хабы и опросы</a></p>'));host.firstElementChild.style.gridColumn='1/-1'}
+  var pl=await api('polls_home');
+  if(pl.ok&&pl.polls.length)top(box('Опросы','<ul class="alist">'+pl.polls.map(function(p){var s=p.state==='open'?'идёт до '+dstr(p.ends_at):p.state==='upcoming'?'начнётся '+dstr(p.starts_at):'завершён '+dstr(p.ends_at);return'<li><a href="#" data-page="hubs">'+esc(p.title)+'</a> <span class="dt">'+s+(p.hub_title?' · '+esc(p.hub_title):'')+'</span></li>'}).join('')+'</ul>'));
   var nw=await api('news_list',{limit:3});
   if(nw.ok&&nw.news.length){host.insertAdjacentHTML('afterbegin',box('Новости проекта',nw.news.map(function(n){return'<div class="news-i"><b>'+esc(n.title)+'</b> <span class="dt">'+dstr(n.created_at)+'</span><div>'+esc(n.body.length>240?n.body.slice(0,240)+'…':n.body)+'</div></div>'}).join('')+'<p><a href="#" data-page="news">Все новости</a></p>'));host.firstElementChild.style.gridColumn='1/-1'}
 }
