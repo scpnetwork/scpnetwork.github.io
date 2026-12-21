@@ -192,6 +192,8 @@ html[data-theme="light"] .df.gap{color:#999}
 /* быстрые ссылки под шапкой */
 #topnav{display:flex;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--panel);border-bottom:1px solid var(--line-hi)}
 #topnav::-webkit-scrollbar{display:none}
+#topnav{padding-left:max(20px,calc((100% - 1100px)/2 + 20px))}
+#topnav button:first-child{border-left:1px solid var(--line)}
 #topnav button{flex:none;padding:9px 18px;font-size:14px;color:var(--text);border-right:1px solid var(--line)}
 #topnav button:hover{background:var(--line);text-decoration:underline;text-underline-offset:4px}
 /* ===== Мобильная версия ===== */
@@ -212,6 +214,7 @@ html[data-theme="light"] .df.gap{color:#999}
   #auth-name{font-size:14px;max-width:72px;overflow:hidden;text-overflow:ellipsis;display:inline-block;vertical-align:bottom}
   #auth-guest .btn{padding:6px 10px}
   #topnav button{padding:10px 14px;font-size:13px}
+  #topnav{padding-left:14px}
   .tab h1{font-size:24px;line-height:1.2;overflow-wrap:anywhere}
   .art,.cm-b,.note,.pf-bio,.alist{overflow-wrap:anywhere}
   .art ul,.art ol{padding-left:24px}
