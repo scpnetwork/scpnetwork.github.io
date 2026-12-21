@@ -1681,7 +1681,7 @@ setTimeout(function(){var l=document.getElementById('loader');if(l&&l.style.disp
     if(root)root.remove();root=null;
     if(isOff()){if(btn)btn.textContent=cur.em+' Праздничное оформление: выкл';return}
     var h='';
-    if(cur.id==='newyear')h=garland()+(calm?'':spawn(26,'❄','fall flake'))+SNOWMAN;
+    if(cur.id==='newyear')h=calm?'':spawn(26,'❄','fall flake');
     else if(cur.id==='halloween')h='<div class="glow"></div>'+WEB+(calm?'':'<span class="bat" style="top:9vh;animation-duration:19s">🦇</span><span class="bat" style="top:17vh;animation-duration:26s;animation-delay:-9s">🦇</span><span class="bat" style="top:5vh;animation-duration:23s;animation-delay:-15s;font-size:16px">🦇</span>')+PUMPKIN;
     else if(cur.id==='valentine')h=(calm?'':spawn(16,'♥','rise','color:#e0476a;'))+HEART;
     root=document.createElement('div');root.id='holiday';root.setAttribute('aria-hidden','true');root.innerHTML=h;document.body.appendChild(root);
