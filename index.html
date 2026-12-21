@@ -247,6 +247,7 @@ html[data-theme="light"] .df.gap{color:#999}
 .atags{margin-top:10px;color:#bbb}.atags a,.chip{display:inline-block;border:1px solid var(--line-hi);padding:0 8px;margin:3px 6px 3px 0;font-size:13px;color:var(--text);text-decoration:none;cursor:pointer}
 .atags a:hover,.chip:hover,.chip.on{background:#fff;color:#000}.chip.pin::before{content:"★ ";color:#e0a800}.chip small{opacity:.7}
 .snip{color:var(--muted);font-size:13px;margin:0 0 8px 18px}.snip mark{background:#555;color:#fff;padding:0 2px}
+.tg-cat summary{cursor:pointer;margin:6px 0}#tg-filter{width:100%;margin:6px 0}
 .news-i{border-top:1px solid var(--line);padding:10px 0}.news-i:first-child{border-top:0}
 html[data-theme="light"] .atags a:hover,html[data-theme="light"] .chip:hover,html[data-theme="light"] .chip.on{background:#555;color:#fff}html[data-theme="light"] .snip mark{background:#ffe58a;color:#000}
 #tab-article{position:relative}.rbox{position:absolute;right:0;top:4px;z-index:2;text-align:center;border:1px solid #666;background:#111;padding:3px 12px;line-height:1.25}.rbox .star{font-size:18px}.rbox[hidden]{display:none!important}#a-title{padding-right:250px;min-height:62px}
@@ -409,7 +410,7 @@ var PAGES = {
   rules:{t:'Правила',s:'Публикация и поведение',b:'<h3>1. Общие положения</h3><p>Сайт является базой данных проекта @SCP_NETWORK и не является официальным сайтом SCP Foundation. Правила обязательны для всех пользователей с момента входа на сайт.</p><h3>2. Равенство участников</h3><p>Оцениваются материалы и поведение, а не личность. Происхождение, взгляды, вероисповедание, ориентация и иные личные характеристики не дают ни преимуществ, ни ограничений.</p><h3>3. Запрещается</h3><ol class="steps"><li><span>Дискриминация участников в любой форме.</span></li><li><span>Оскорбления и иное токсичное поведение по отношению к участникам.</span></li><li><span>Нарушение субординации: игнорирование решений администраторов и руководителя в пределах их полномочий.</span></li><li><span>Публикация текстов, созданных нейросетью. Исправление ошибок с помощью нейросети (орфография, пунктуация) допускается.</span></li><li><span>Прямые угрозы в адрес участников, в том числе в комментариях.</span></li><li><span>Эротическое содержание.</span></li><li><span>Плагиат и использование чужих материалов без указания автора и источника.</span></li></ol><h3>4. Допустимое содержание</h3><p>Жестокость и темы для взрослых допускаются в разумных пределах, как того требует сюжет, без излишней детализации. Эротические сцены не допускаются.</p><h3>5. Меры</h3><p>За нарушение применяется блокировка либо ограничение возможностей на сайте (комментирование, оценки, публикация статей). Меру определяет администрация исходя из тяжести нарушения. Статья, нарушающая правила, не принимается либо снимается с публикации.</p><h3>6. Комментарии и оценки</h3><p>На комментарий можно подать жалобу, её рассматривают модераторы. Оценивать собственные статьи запрещено.</p><h3>7. Авторство</h3><p>При публикации перевода или материала на основе чужой работы обязательно указываются автор оригинала и ссылка на источник. Все материалы проходят проверку перед публикацией.</p><h3>8. Обращения</h3><p>Вопросы, а также несогласие с принятым решением направляются администраторам и руководителю проекта. Способы связи указаны в разделе «Контакты».</p>'},
   contacts:{t:'Контакты',s:'Связь с администрацией',b:'<p>Администрация сайта состоит из одного человека: создателя проекта, он же руководитель. Ник: Инферно (Ignition), Telegram: <a href="https://t.me/geloiss" target="_blank" rel="noopener">@geloiss</a>. Часовой пояс: МСК+5.</p><p>Новости проекта публикуются в Telegram-канале <a href="https://t.me/scp_network" target="_blank" rel="noopener">@SCP_NETWORK</a>.</p><h3>Бот</h3><p><a href="https://t.me/scpnetworkbridge_bot" target="_blank" rel="noopener">@scpnetworkbridge_bot</a> отправляет уведомления о заявках, проверке статей, комментариях и опросах. Команды: /start, /help, /site, /profile, /notify. Обращения, отправленные боту, не рассматриваются.</p>'},
   discussion:{t:'Обсуждение',s:'Форум',b:WIP},
-  license:{t:'Лицензия',s:'CC BY-SA 3.0',b:'<p>Материалы SCP Foundation распространяются по лицензии <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 3.0</a> (CC BY-SA 3.0). Оригинал находится в <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener">английской вики</a>, русскоязычная версия: <a href="https://scpfoundation.net/" target="_blank" rel="noopener">scpfoundation.net</a>.</p><h3>Условия</h3><p>Статьи сайта публикуются на тех же условиях (CC BY-SA 3.0). При использовании чужих материалов обязательно указываются автор и источник, производные работы распространяются по той же лицензии.</p><h3>Исключения</h3><p>Логотипы проекта и изображения, права на которые принадлежат третьим лицам, не распространяются по этой лицензии.</p><h3>Статус сайта</h3><p>Сайт не является официальным ресурсом SCP Foundation и не заменяет его. Это справочная база данных для ролевого проекта @SCP_NETWORK.</p>'}
+  license:{t:'Лицензия',s:'CC BY-SA 3.0',b:'<p>Материалы SCP Foundation распространяются по лицензии <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru" target="_blank" rel="noopener">Creative Commons Attribution-ShareAlike 3.0</a> (CC BY-SA 3.0). Оригинал находится в <a href="https://scp-wiki.wikidot.com/" target="_blank" rel="noopener">английской вики</a>, русскоязычная версия: <a href="https://scpfoundation.net/" target="_blank" rel="noopener">scpfoundation.net</a>.</p><h3>Условия</h3><p>Статьи сайта публикуются на тех же условиях (CC BY-SA 3.0). При использовании чужих материалов обязательно указываются автор и источник, производные работы распространяются по той же лицензии.</p><h3>Исключения</h3><p>Логотипы проекта и изображения, права на которые принадлежат третьим лицам, не распространяются по этой лицензии.</p><p>Стартовый набор тегов составлен на основе Руководства по тегам сайта scpfoundation.net (CC BY-SA 3.0).</p><h3>Статус сайта</h3><p>Сайт не является официальным ресурсом SCP Foundation и не заменяет его. Это справочная база данных для ролевого проекта @SCP_NETWORK.</p>'}
 };
 
 /* Loader */
@@ -707,9 +708,12 @@ async function openArticle(slug){
 }
 
 /* Редактор */
-function tagsBlock(a){return a.tags&&a.tags.length?'<div class="atags">Теги: '+a.tags.map(function(t){return'<a href="/t/'+encodeURIComponent(t)+'" data-tag="'+esc(t)+'">#'+esc(t)+'</a>'}).join('')+'</div>':''}
+function tagsBlock(a,edit){
+  var ed=edit&&a.id?' <a href="#" data-qt="edit" title="Изменить теги без новой версии">✎ теги</a>':'';
+  if(!(a.tags&&a.tags.length)&&!ed)return '';
+  return '<div class="atags" id="atags-box">Теги: '+((a.tags&&a.tags.length)?a.tags.map(function(t){return'<a href="/t/'+encodeURIComponent(t)+'" data-tag="'+esc(t)+'">#'+esc(t)+'</a>'}).join(''):'нет')+ed+'</div>'}
 function artFoot(a,bar){
-  var h=tagsBlock(a)+(a.hub?'<div class="adate">Хаб: <a href="/'+esc(a.hub.slug)+'" data-slug="'+esc(a.hub.slug)+'">'+esc(a.hub.title)+'</a></div>':'')+authBlock(a);
+  var h=tagsBlock(a,bar)+(a.hub?'<div class="adate">Хаб: <a href="/'+esc(a.hub.slug)+'" data-slug="'+esc(a.hub.slug)+'">'+esc(a.hub.title)+'</a></div>':'')+authBlock(a);
   if(a.published_at)h+='<div class="adate">Опубликовано: '+a.published_at.slice(0,10)+(a.updated_at&&a.updated_at.slice(0,16)>a.published_at.slice(0,16)?'. Последняя правка: '+a.updated_at.slice(0,16).replace('T',' '):'')+'</div>';
   return '<div class="afoot">'+h+(bar?'<div class="aopts">'+artBar(a)+'</div>':'')+'</div>';
 }
@@ -1429,7 +1433,7 @@ G().addEventListener('click',async function(e){
 });
 
 /* Журнал действий */
-var ACT_RU={tag_admin:'изменил(а) теги поиска',news_save:'опубликовал(а) или изменил(а) новость',news_delete:'удалил(а) новость',publish:'опубликовал(а) статью',unpublish:'снял(а) с публикации',article_delete:'удалил(а) статью',article_reject:'отклонил(а) статью',article_edit:'отредактировал(а) опубликованную статью',version_restore:'откатил(а) статью',user_status:'изменил(а) статус пользователя',user_role:'изменил(а) роль пользователя',comment_delete:'удалил(а) комментарий',report_dismiss:'отклонил(а) жалобу на комментарий',tpl_save:'изменил(а) шаблон бота',tpl_reset:'сбросил(а) шаблон бота',tg_setup:'настроил(а) бота:',poll_save:'опрос:',poll_delete:'удалил(а) опрос',poll_hub:'создал(а) черновик хаба:'};
+var ACT_RU={article_tags:'изменил(а) теги статьи',tag_admin:'изменил(а) теги поиска',news_save:'опубликовал(а) или изменил(а) новость',news_delete:'удалил(а) новость',publish:'опубликовал(а) статью',unpublish:'снял(а) с публикации',article_delete:'удалил(а) статью',article_reject:'отклонил(а) статью',article_edit:'отредактировал(а) опубликованную статью',version_restore:'откатил(а) статью',user_status:'изменил(а) статус пользователя',user_role:'изменил(а) роль пользователя',comment_delete:'удалил(а) комментарий',report_dismiss:'отклонил(а) жалобу на комментарий',tpl_save:'изменил(а) шаблон бота',tpl_reset:'сбросил(а) шаблон бота',tg_setup:'настроил(а) бота:',poll_save:'опрос:',poll_delete:'удалил(а) опрос',poll_hub:'создал(а) черновик хаба:'};
 window.AU={group:'',q:'',list:[],more:false};
 async function auditView(group,q){window.AU.group=group||'';window.AU.q=q||'';window.AU.list=[];await auditLoad(false)}
 async function auditLoad(append){
@@ -1564,20 +1568,42 @@ async function searchView(q,tag){
   var b=G();b.textContent='Загрузка…';
   var r=await Promise.all([api('articles',{q:q||undefined,tag:tag||undefined}),api('tags_list')]),d=r[0],t=r[1];
   if(!d.ok){b.textContent='Ошибка загрузки';return}
-  var h=(t.ok?tagChips(t.tags,tag):'')+(isLead()?tagAddForm():'');
+  var all=t.ok?t.tags:[],shown=all.filter(function(x){return !(x.official&&!x.n)}),h=tagChips(shown,tag)+(isLead()?tagAddForm():'');
+  if(tag&&!d.articles.length){
+    var tk=tag.replace(/ё/g,'е'),known=all.filter(function(x){return x.tag===tk})[0];
+    if(known)h+='<p>Статей с тегом #'+esc(tk)+' пока нет.</p>';
+    else{
+      var sim=all.filter(function(x){return x.tag.indexOf(tk)>=0||tk.indexOf(x.tag)>=0||(tk.length>=3&&x.tag.slice(0,3)===tk.slice(0,3))}).slice(0,8);
+      h+='<p>Такого тега пока нет.</p>'+(sim.length?'<p class="cm-hint">Возможно, вы искали:</p>'+tagChips(sim,''):'<p class="cm-hint">Все теги показаны выше.</p>');
+    }
+  }
   h+=d.articles.length?'<p class="cm-hint">Найдено: '+d.articles.length+'</p><ul class="alist">'+d.articles.map(function(a){return hitLi(a,q)}).join('')+'</ul>':'<p>Ничего не найдено.</p>';
   b.innerHTML=h;
 }
 function openTag(tag){show('generic');mark(null);setNav(false);document.title='#'+tag+' — SCP Foundation';searchView('',tag)}
+var TAG_CATS=['Класс объекта','Тип статьи','Основные свойства','Общие свойства','Аномалии','Предметы','Механизмы','Живые существа','Локации и события','Жанры','Сеттинги','Тематики','Организации и лица','Персонажи','Именованные объекты','Локации','Отделы Фонда','Каноны и циклы','Библиотека Странников'];
 async function tagSug(){
   var d=await api('tags_list'),el=document.getElementById('e-tagsug');if(!d.ok||!el||!d.tags.length)return;
-  el.innerHTML='<p class="cm-hint">Уже используются (нажмите, чтобы добавить):</p><p>'+d.tags.slice(0,20).map(function(x){return'<a href="#" class="chip'+(x.pinned?' pin':'')+'" data-addtag="'+esc(x.tag)+'">#'+esc(x.tag)+'</a>'}).join('')+'</p>'}
+  function chip(x){return'<a href="#" class="chip'+(x.pinned&&!x.official?' pin':'')+'" data-addtag="'+esc(x.tag)+'"'+(x.note?' title="'+esc(x.note)+'"':'')+'>#'+esc(x.tag)+'</a>'}
+  var use=d.tags.filter(function(x){return !x.official&&x.n}).slice(0,24),cats={},o='';
+  d.tags.filter(function(x){return x.official}).forEach(function(x){var c=x.category||'Прочее';(cats[c]=cats[c]||[]).push(x)});
+  var order=TAG_CATS.filter(function(c){return cats[c]}).concat(Object.keys(cats).filter(function(c){return TAG_CATS.indexOf(c)<0}));
+  if(use.length)o+='<p class="cm-hint">Уже используются:</p><p>'+use.map(chip).join('')+'</p>';
+  if(order.length){o+='<p class="cm-hint">Рекомендуемые теги по разделам (наведите на тег, чтобы увидеть описание):</p><input id="tg-filter" placeholder="Найти среди рекомендуемых…" maxlength="30">'
+    +order.map(function(c){return'<details class="tg-cat"><summary>'+esc(c)+' ('+cats[c].length+')</summary><p>'+cats[c].map(chip).join('')+'</p></details>'}).join('')}
+  el.innerHTML=o}
+document.addEventListener('input',function(e){
+  if(e.target.id!=='tg-filter')return;
+  var q=e.target.value.trim().toLowerCase().replace(/ё/g,'е'),box=document.getElementById('e-tagsug');if(!box)return;
+  box.querySelectorAll('details.tg-cat').forEach(function(dt){var any=false;
+    dt.querySelectorAll('.chip').forEach(function(c){var m=!q||c.dataset.addtag.indexOf(q)>=0||(c.title||'').toLowerCase().replace(/ё/g,'е').indexOf(q)>=0;c.style.display=m?'':'none';if(m)any=true});
+    dt.style.display=any?'':'none';dt.open=!!q&&any})});
 async function tagsAdmin(){
   window.LISTMODE='tags';var b=G();b.textContent='Загрузка…';
   var d=await api('tags_list');if(!d.ok){b.textContent='Ошибка: '+errText(d);return}
   var h='<p class="cm-hint">Закреплённые теги (★) показываются в поиске первыми, даже если статей с ними пока нет. Авторы добавляют теги в конце своих статей; здесь вы можете закрепить тег, переименовать (в том числе слить с другим) или убрать его везде.</p>'+tagAddForm();
-  h+=d.tags.length?'<div style="overflow-x:auto"><table class="tbl"><tr><th>Тег</th><th>Статей</th><th></th></tr>'+d.tags.map(function(x){
-    return'<tr><td><a href="/t/'+encodeURIComponent(x.tag)+'" data-tag="'+esc(x.tag)+'">#'+esc(x.tag)+'</a>'+(x.pinned?' ★':'')+'</td><td>'+x.n+'</td><td><button class="mini" data-tg="'+(x.pinned?'unpin':'pin')+'" data-t="'+esc(x.tag)+'">'+(x.pinned?'Открепить':'Закрепить')+'</button> <button class="mini" data-tg="rename" data-t="'+esc(x.tag)+'">Переименовать</button> <button class="mini" data-tg="del" data-t="'+esc(x.tag)+'">Удалить везде</button></td></tr>'}).join('')+'</table></div>':'<p>Тегов пока нет.</p>';
+  h+=d.tags.length?'<div style="overflow-x:auto"><table class="tbl"><tr><th>Тег</th><th>Статей</th><th>Тип</th><th></th></tr>'+d.tags.map(function(x){
+    return'<tr><td><a href="/t/'+encodeURIComponent(x.tag)+'" data-tag="'+esc(x.tag)+'">#'+esc(x.tag)+'</a>'+(x.pinned?' ★':'')+'</td><td>'+x.n+'</td><td>'+(x.official?'<span title="'+esc(x.note||'')+'">официальный'+(x.category?' · '+esc(x.category):'')+'</span>':x.pinned?'закреплён':'')+'</td><td><button class="mini" data-tg="'+(x.pinned?'unpin':'pin')+'" data-t="'+esc(x.tag)+'">'+(x.pinned?'Открепить':'Закрепить')+'</button> <button class="mini" data-tg="rename" data-t="'+esc(x.tag)+'">Переименовать</button> <button class="mini" data-tg="del" data-t="'+esc(x.tag)+'">Удалить везде</button></td></tr>'}).join('')+'</table></div>':'<p>Тегов пока нет.</p>';
   b.innerHTML=h;
 }
 async function loadBookmarks(){
@@ -1593,6 +1619,12 @@ async function newsView(){
    +(d.news.length?d.news.map(function(n){return'<div class="news-i"><b>'+esc(n.title)+'</b> <span class="dt">'+dstr(n.created_at)+'</span><div>'+linkify(n.body)+'</div>'+(L?'<p><button class="mini" data-nw="edit" data-id="'+n.id+'">Изменить</button> <button class="mini" data-nw="del" data-id="'+n.id+'">Удалить</button></p>':'')+'</div>'}).join(''):'<p>Новостей пока нет.</p>');
 }
 document.addEventListener('click',async function(e){
+  var qt=e.target.closest('[data-qt]');
+  if(qt){e.preventDefault();var A=window.ART,bx=document.getElementById('atags-box');if(!A||!bx)return;var k2=qt.dataset.qt;
+    if(k2==='edit'){bx.innerHTML='<div class="fm"><label>Теги (через запятую, до 10)</label><input id="qt-in" maxlength="300" value="'+esc((A.tags||[]).join(', '))+'"><button class="mini" data-qt="save">Сохранить</button> <button class="mini" data-qt="cancel">Отмена</button> <span class="cm-err" id="qt-msg"></span></div>'}
+    else if(k2==='cancel'){bx.outerHTML=tagsBlock(A,true)}
+    else if(k2==='save'){var rq=await api('article_tags',{article_id:A.id,tags:V('qt-in')});if(rq.ok){A.tags=rq.tags;bx.outerHTML=tagsBlock(A,true)}else document.getElementById('qt-msg').textContent=errText(rq)}
+    return}
   var t=e.target.closest('a[data-tag]');
   if(t){e.preventDefault();history.pushState(null,'','/t/'+encodeURIComponent(t.dataset.tag));openTag(t.dataset.tag);return}
   var c=e.target.closest('[data-addtag]');
