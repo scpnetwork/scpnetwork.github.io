@@ -248,6 +248,7 @@ html[data-theme="light"] .df.gap{color:#999}
 .atags a:hover,.chip:hover,.chip.on{background:#fff;color:#000}.chip.pin::before{content:"★ ";color:#e0a800}.chip small{opacity:.7}
 .snip{color:var(--muted);font-size:13px;margin:0 0 8px 18px}.snip mark{background:#555;color:#fff;padding:0 2px}
 .chip.dim{opacity:.5}
+.cm-v a{text-decoration:none;opacity:.55;margin:0 2px}.cm-v a.on,.cm-v a:hover{opacity:1;color:#e0a800}.cm-v b.pos{color:#7ecb7e}.cm-v b.neg{color:#d98080}
 .hubs-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:8px}
 .hub-card{display:block;border:1px solid var(--line-hi);padding:10px 12px;color:var(--text);text-decoration:none}
 .hub-card:hover{background:#fff;color:#000}.hub-card b{display:block;margin-bottom:2px}.hub-card small{color:var(--muted)}.hub-card:hover small{color:#333}
@@ -337,6 +338,7 @@ html[data-theme="light"] #holiday .fall{color:#8aa4bb;text-shadow:0 0 2px #fff}
       <button class="nav-item" data-page="users" data-min="3">Заявки и пользователи</button>
       <button class="nav-item" data-page="manage" data-min="4">Публикации</button>
       <button class="nav-item" data-page="tags" data-min="4">Теги</button>
+      <button class="nav-item" data-page="stats" data-min="4">Статистика</button>
     </div>
     <button class="nav-item" data-page="authors">Для новых авторов</button>
     <div class="nav-sep"></div>
@@ -410,6 +412,7 @@ var PAGES = {
   stories:{t:'Рассказы',s:'Каталог',b:WIP},
   news:{t:'Новости',s:'Новости проекта',b:''},
   tags:{t:'Теги',s:'Теги поиска',b:''},
+  stats:{t:'Статистика',s:'Состояние проекта',b:''},
   hubs:{t:'Хабы',s:'Тематические подборки',b:WIP},
   polygon:{t:'Редактор',s:'Черновики и тесты',b:'<p>Место для черновиков: пишите, проверяйте оформление и получайте отзывы до публикации.</p>'+WIP},
   rules:{t:'Правила',s:'Публикация и поведение',b:'<h3>1. Общие положения</h3><p>Сайт является базой данных проекта @SCP_NETWORK и не является официальным сайтом SCP Foundation. Правила обязательны для всех пользователей с момента входа на сайт.</p><h3>2. Равенство участников</h3><p>Оцениваются материалы и поведение, а не личность. Происхождение, взгляды, вероисповедание, ориентация и иные личные характеристики не дают ни преимуществ, ни ограничений.</p><h3>3. Запрещается</h3><ol class="steps"><li><span>Дискриминация участников в любой форме.</span></li><li><span>Оскорбления и иное токсичное поведение по отношению к участникам.</span></li><li><span>Нарушение субординации: игнорирование решений администраторов и руководителя в пределах их полномочий.</span></li><li><span>Публикация текстов, созданных нейросетью. Исправление ошибок с помощью нейросети (орфография, пунктуация) допускается.</span></li><li><span>Прямые угрозы в адрес участников, в том числе в комментариях.</span></li><li><span>Эротическое содержание.</span></li><li><span>Плагиат и использование чужих материалов без указания автора и источника.</span></li></ol><h3>4. Допустимое содержание</h3><p>Жестокость и темы для взрослых допускаются в разумных пределах, как того требует сюжет, без излишней детализации. Эротические сцены не допускаются.</p><h3>5. Меры</h3><p>За нарушение применяется блокировка либо ограничение возможностей на сайте (комментирование, оценки, публикация статей). Меру определяет администрация исходя из тяжести нарушения. Статья, нарушающая правила, не принимается либо снимается с публикации.</p><h3>6. Комментарии и оценки</h3><p>На комментарий можно подать жалобу, её рассматривают модераторы. Оценивать собственные статьи запрещено.</p><h3>7. Авторство</h3><p>При публикации перевода или материала на основе чужой работы обязательно указываются автор оригинала и ссылка на источник. Все материалы проходят проверку перед публикацией.</p><h3>8. Обращения</h3><p>Вопросы, а также несогласие с принятым решением направляются администраторам и руководителю проекта. Способы связи указаны в разделе «Контакты».</p>'},
@@ -455,7 +458,7 @@ function openPage(id,np){
     document.getElementById('g-body').innerHTML=p.b;
     show('generic');
     if(id==='users')renderUsers();
-    if(id==='polygon')polyList();if(id==='review')queueView('admin');if(id==='publish')queueView('lead');if(id==='manage')manageList();if(id==='moderation')modView('reports');if(id==='bot')botView();if(id==='audit')auditView('','');if(id==='stories')listView('story');if(id==='hubs')hubsPage();if(id==='news')newsView();if(id==='tags')tagsAdmin();
+    if(id==='polygon')polyList();if(id==='review')queueView('admin');if(id==='publish')queueView('lead');if(id==='manage')manageList();if(id==='moderation')modView('reports');if(id==='bot')botView();if(id==='audit')auditView('','');if(id==='stories')listView('story');if(id==='hubs')hubsPage();if(id==='news')newsView();if(id==='tags')tagsAdmin();if(id==='stats')statsView();
   }
   mark(document.querySelector('#nav .nav-item[data-page="'+id+'"]'));
   setNav(false);
@@ -615,7 +618,7 @@ function clsKey(v){v=String(v||'').toLowerCase();return /safe|безопас/.te
 function dotColor(a){var sec=String(a.secondary||'').trim().toLowerCase();if(clsKey(sec)==='thaumiel')return'#9b59b6';if(sec&&!/uncontained|не содерж/.test(sec))return'#4a90e2';return{safe:'#3cb043',euclid:'#f0c020',keter:'#e03c31',thaumiel:'#9b59b6',esoteric:'#4a90e2'}[clsKey(a.containment)]||'#888'}
 function objName(a){return a.kind==='object'&&a.scp_code?esc(a.scp_code)+(a.title?' — '+esc(a.title):''):esc(a.title)}
 function kindLabel(a){return a.kind==='object'?'Объект'+(a.scp_code?' '+esc(a.scp_code):''):KIND_RU[a.kind]}
-function errText(d){if(d.error==='server'&&d.detail)return 'server — '+d.detail;var E={already_reported:'вы уже жаловались на этот комментарий',own_comment:'на свой комментарий пожаловаться нельзя',too_fast:'слишком часто, подождите минуту',bad_body:'комментарий должен быть от 1 до 2000 символов',own_article:'свою статью оценивать нельзя',bad_parent:'комментарий, на который вы отвечаете, недоступен',bad_url:'ссылка на оригинал должна начинаться с http:// или https://',empty_hub:'выберите хаб для объекта',bad_hub:'выбранный хаб недоступен',bad_hub_code:'номер объекта должен оканчиваться на код хаба',code_taken:'такой код хаба уже занят',wrong_puzzle:'ответ на головоломку неверный, задания обновлены',bad_text:'напишите текст заявки (до 1000 символов)',too_many:'слишком много неверных ответов, обратитесь к администратору',already_applied:'заявка уже отправлена',bad_role:'выберите тип пользователя',poll_closed:'голосование сейчас закрыто',option_exists:'такой вариант уже есть',too_many_options:'вы уже добавили максимум своих вариантов',no_user_options:'в этом опросе нельзя добавлять свои варианты',bad_dates:'проверьте даты: окончание должно быть позже начала',bad_title:'укажите название опроса',few_options:'нужно минимум два варианта (по одному в строке)',empty_origin:'для перевода укажите автора оригинала и ссылку на него',bad_acs:'проверьте значения классов ACS',bad_code:'номер должен выглядеть как SCP-173 или SCP-232-NR',empty:'заполните название и текст',empty_object:'для объекта укажите номер, название, класс содержания и текст',comment_required:'для отклонения нужен комментарий',slug_taken:'такая ссылка уже занята',bad_slug:'недопустимая ссылка (a–z, 0–9, дефис; часть имён зарезервирована)',wrong_state:'статус статьи уже изменился',locked:'статью сейчас нельзя редактировать',bad_tag:'тег: от 2 до 30 символов, только буквы, цифры, пробел и дефис',bad_op:'неизвестная операция',no_github:'в секретах функции не задан GITHUB_TOKEN'};return (E[d.error]||d.error||'')+(d.detail?' ['+d.detail+']':'')}
+function errText(d){if(d.error==='server'&&d.detail)return 'server — '+d.detail;var E={already_reported:'вы уже жаловались на этот комментарий',own_comment:'на свой комментарий пожаловаться нельзя',too_fast:'слишком часто, подождите минуту',bad_body:'комментарий должен быть от 1 до 2000 символов',own_article:'свою статью оценивать нельзя',bad_parent:'комментарий, на который вы отвечаете, недоступен',bad_url:'ссылка на оригинал должна начинаться с http:// или https://',empty_hub:'выберите хаб для объекта',bad_hub:'выбранный хаб недоступен',bad_hub_code:'номер объекта должен оканчиваться на код хаба',code_taken:'такой код хаба уже занят',wrong_puzzle:'ответ на головоломку неверный, задания обновлены',bad_text:'напишите текст заявки (до 1000 символов)',too_many:'слишком много неверных ответов, обратитесь к администратору',already_applied:'заявка уже отправлена',bad_role:'выберите тип пользователя',poll_closed:'голосование сейчас закрыто',option_exists:'такой вариант уже есть',too_many_options:'вы уже добавили максимум своих вариантов',no_user_options:'в этом опросе нельзя добавлять свои варианты',bad_dates:'проверьте даты: окончание должно быть позже начала',bad_title:'укажите название опроса',few_options:'нужно минимум два варианта (по одному в строке)',empty_origin:'для перевода укажите автора оригинала и ссылку на него',bad_acs:'проверьте значения классов ACS',bad_code:'номер должен выглядеть как SCP-173 или SCP-232-NR',empty:'заполните название и текст',empty_object:'для объекта укажите номер, название, класс содержания и текст',comment_required:'для отклонения нужен комментарий',slug_taken:'такая ссылка уже занята',bad_slug:'недопустимая ссылка (a–z, 0–9, дефис; часть имён зарезервирована)',wrong_state:'статус статьи уже изменился',locked:'статью сейчас нельзя редактировать',bad_tag:'тег: от 2 до 30 символов, только буквы, цифры, пробел и дефис',bad_op:'неизвестная операция',own:'за свой комментарий голосовать нельзя',no_github:'в секретах функции не задан GITHUB_TOKEN'};return (E[d.error]||d.error||'')+(d.detail?' ['+d.detail+']':'')}
 function acsBlock(a){var r=[['Класс содержания',ACS.cont[a.containment]],['Вторичный класс',ACS.sec[a.secondary]],['Класс нарушения',ACS.dis[a.disruption]],['Класс риска',ACS.risk[a.risk]]].filter(function(x){return x[1]});return r.length?'<table class="tbl">'+r.map(function(x){return'<tr><th>'+x[0]+'</th><td>'+x[1]+'</td></tr>'}).join('')+'</table>':''}
 function inl(t){return t.split(/(`[^`]+`)/).map(function(p,i){
   if(i%2)return'<code>'+p.slice(1,-1)+'</code>';
@@ -987,6 +990,9 @@ function cmForm(pid,eid,txt){
   if(!pid&&!eid&&!acted())return'<p class="cm-hint">'+(window.CUR&&window.CUR.user?'Комментировать можно после одобрения заявки.':'Чтобы комментировать, войдите на сайт.')+'</p>';
   return'<div class="fm cm-f'+(pid||eid?' inl':'')+'" data-pid="'+(pid||'')+'" data-eid="'+(eid||'')+'"><textarea rows="3" maxlength="2000">'+esc(txt||'')+'</textarea><button class="mini" data-cm="send">'+(eid?'Сохранить':'Отправить')+'</button>'+(pid||eid?' <button class="mini" data-cm="cancel">Отмена</button>':'')+' <span class="cm-err"></span></div>';
 }
+function cvHtml(c){
+  var s=c.score||0,ro=c.mine||!acted();if(ro&&!s)return'';
+  return'<span class="cm-v" id="cv-'+c.id+'">'+(ro?'':'<a href="#" data-cv="1" data-id="'+c.id+'" class="'+(c.my_vote===1?'on':'')+'" title="Нравится">▲</a>')+' <b class="'+(s>0?'pos':s<0?'neg':'')+'">'+(s>0?'+'+s:s)+'</b> '+(ro?'':'<a href="#" data-cv="-1" data-id="'+c.id+'" class="'+(c.my_vote===-1?'on':'')+'" title="Не нравится">▼</a>')+'</span> '}
 function cmTree(pid,dep){
   var by={};window.CMS.forEach(function(c){by[c.id]=c});
   return window.CMS.filter(function(c){return (c.parent_id||null)===pid}).map(function(c){
@@ -997,7 +1003,7 @@ function cmTree(pid,dep){
       var p=c.parent_id&&by[c.parent_id];
       if(p&&!p.deleted)h+='<div class="cm-q">В ответ на '+esc(p.author_name)+': '+esc(p.body.slice(0,80))+(p.body.length>80?'…':'')+'</div>';
       h+='<div class="cm-b">'+inl(esc(c.body)).replace(/\n/g,'<br>')+'</div><div class="cm-a">'
-       +(acted()?'<a href="#" data-cm="reply" data-id="'+c.id+'">Ответить</a> ':'')+(c.mine?'<a href="#" data-cm="edit" data-id="'+c.id+'">Изменить</a> ':'')
+       +cvHtml(c)+(acted()?'<a href="#" data-cm="reply" data-id="'+c.id+'">Ответить</a> ':'')+(c.mine?'<a href="#" data-cm="edit" data-id="'+c.id+'">Изменить</a> ':'')
        +(c.mine||isMod()?'<a href="#" data-cm="del" data-id="'+c.id+'">Удалить</a> ':'')+(acted()&&!c.mine?'<a href="#" data-cm="report" data-id="'+c.id+'">Пожаловаться</a>':'')+'</div>';
     }
     if(nk)h+='<div class="cm-a"><a href="#" data-cm="fold" data-id="'+c.id+'">▾ '+nk+' '+plural(nk,'ответ','ответа','ответов')+'</a></div>';
@@ -1130,6 +1136,7 @@ async function openProfile(h){
   var hid=p.privacy;
   h2+=pfSec('Комментарии ('+(d.comments?d.comments.length:'скрыты')+')',d.comments===null?'<p class="cm-hint">Пользователь скрыл список комментариев.</p>':(hid&&!hid.show_comments?'<p class="cm-hint">Скрыто от других, видно только вам.</p>':'')+(d.comments.length?d.comments.map(function(c){return'<div class="note"><div><a href="/'+esc(c.article_slug)+'" data-slug="'+esc(c.article_slug)+'">'+esc(c.article_name)+'</a> <span class="dt">'+dstr(c.created_at)+'</span></div><div class="cm-b">'+esc(c.body)+'</div></div>'}).join(''):'<p class="cm-hint">Комментариев пока нет.</p>'));
   h2+=pfSec('Оценки ('+(d.ratings?d.ratings.length:'скрыты')+')',d.ratings===null?'<p class="cm-hint">Пользователь скрыл список оценок.</p>':(hid&&!hid.show_ratings?'<p class="cm-hint">Скрыто от других, видно только вам.</p>':'')+(d.ratings.length?'<ul class="alist">'+d.ratings.map(function(r){return'<li><a href="/'+esc(r.article_slug)+'" data-slug="'+esc(r.article_slug)+'">'+esc(r.article_name)+'</a> <span class="stars"><span class="star on">'+stars5(r.stars)+'</span></span></li>'}).join('')+'</ul>':'<p class="cm-hint">Оценок пока нет.</p>'));
+  if(d.bookmarks!==undefined)h2+=pfSec('Закладки ('+(d.bookmarks?d.bookmarks.length:'скрыты')+')',d.bookmarks===null?'<p class="cm-hint">Пользователь скрыл список закладок.</p>':(hid&&!hid.show_bookmarks?'<p class="cm-hint">Скрыто от других, видно только вам.</p>':'')+(d.bookmarks.length?'<ul class="alist">'+d.bookmarks.map(function(r){return'<li><a href="/'+esc(r.article_slug)+'" data-slug="'+esc(r.article_slug)+'">'+esc(r.article_name)+'</a> <span class="dt">'+dstr(r.created_at)+'</span></li>'}).join('')+'</ul>':'<p class="cm-hint">Закладок пока нет.</p>'));
   B.innerHTML=h2;
 }
 document.addEventListener('click',async function(e){
@@ -1137,14 +1144,15 @@ document.addEventListener('click',async function(e){
   if(u){e.preventDefault();history.pushState(null,'','/u/'+u.dataset.user);openProfile(u.dataset.user);return}
   var f=e.target.closest('[data-pf]');if(!f)return;e.preventDefault();var k=f.dataset.pf,P=window.PROF;
   if(k==='edit'){
-    var pv=P.profile.privacy||{show_comments:true,show_ratings:true};
+    var pv=P.profile.privacy||{show_comments:true,show_ratings:true,show_bookmarks:false};
     document.getElementById('pf-edit').innerHTML='<div class="fm"><label>Описание (до 150 символов)</label><textarea id="pf-bio-in" rows="3" maxlength="150">'+esc(P.profile.bio||'')+'</textarea>'
      +'<label><input type="checkbox" id="pf-sc"'+(pv.show_comments?' checked':'')+'> Показывать мои комментарии в профиле</label>'
      +'<label><input type="checkbox" id="pf-sr"'+(pv.show_ratings?' checked':'')+'> Показывать мои оценки в профиле</label>'
+     +'<label><input type="checkbox" id="pf-sb"'+(pv.show_bookmarks?' checked':'')+'> Показывать мои закладки в профиле</label>'
      +'<button class="mini" data-pf="save">Сохранить</button> <button class="mini" data-pf="cancel">Отмена</button> <span class="cm-err" id="pf-err"></span></div>';
   }else if(k==='cancel')document.getElementById('pf-edit').innerHTML='';
   else if(k==='save'){
-    var d=await api('profile_update',{bio:V('pf-bio-in'),show_comments:document.getElementById('pf-sc').checked,show_ratings:document.getElementById('pf-sr').checked});
+    var d=await api('profile_update',{bio:V('pf-bio-in'),show_comments:document.getElementById('pf-sc').checked,show_ratings:document.getElementById('pf-sr').checked,show_bookmarks:document.getElementById('pf-sb').checked});
     if(d.ok)openProfile(P.profile.handle);else document.getElementById('pf-err').textContent=errText(d);
   }else if(k==='block'){
     if(!confirm(f.dataset.act==='rejected'?'Заблокировать пользователя? Он не сможет комментировать и оценивать.':'Вернуть доступ пользователю?'))return;
@@ -1438,7 +1446,7 @@ G().addEventListener('click',async function(e){
 });
 
 /* Журнал действий */
-var ACT_RU={article_tags:'изменил(а) теги статьи',tag_admin:'изменил(а) теги поиска',news_save:'опубликовал(а) или изменил(а) новость',news_delete:'удалил(а) новость',publish:'опубликовал(а) статью',unpublish:'снял(а) с публикации',article_delete:'удалил(а) статью',article_reject:'отклонил(а) статью',article_edit:'отредактировал(а) опубликованную статью',version_restore:'откатил(а) статью',user_status:'изменил(а) статус пользователя',user_role:'изменил(а) роль пользователя',comment_delete:'удалил(а) комментарий',report_dismiss:'отклонил(а) жалобу на комментарий',tpl_save:'изменил(а) шаблон бота',tpl_reset:'сбросил(а) шаблон бота',tg_setup:'настроил(а) бота:',poll_save:'опрос:',poll_delete:'удалил(а) опрос',poll_hub:'создал(а) черновик хаба:'};
+var ACT_RU={backup:'скачал(а) резервную копию',article_tags:'изменил(а) теги статьи',tag_admin:'изменил(а) теги поиска',news_save:'опубликовал(а) или изменил(а) новость',news_delete:'удалил(а) новость',publish:'опубликовал(а) статью',unpublish:'снял(а) с публикации',article_delete:'удалил(а) статью',article_reject:'отклонил(а) статью',article_edit:'отредактировал(а) опубликованную статью',version_restore:'откатил(а) статью',user_status:'изменил(а) статус пользователя',user_role:'изменил(а) роль пользователя',comment_delete:'удалил(а) комментарий',report_dismiss:'отклонил(а) жалобу на комментарий',tpl_save:'изменил(а) шаблон бота',tpl_reset:'сбросил(а) шаблон бота',tg_setup:'настроил(а) бота:',poll_save:'опрос:',poll_delete:'удалил(а) опрос',poll_hub:'создал(а) черновик хаба:'};
 window.AU={group:'',q:'',list:[],more:false};
 async function auditView(group,q){window.AU.group=group||'';window.AU.q=q||'';window.AU.list=[];await auditLoad(false)}
 async function auditLoad(append){
@@ -1566,6 +1574,7 @@ async function homeLive(){
   if(pl.ok&&pl.polls.length)top(box('Опросы','<ul class="alist">'+pl.polls.map(function(p){var s=p.state==='open'?'идёт до '+dstr(p.ends_at):p.state==='upcoming'?'начнётся '+dstr(p.starts_at):'завершён '+dstr(p.ends_at);return'<li><a href="#" data-page="hubs">'+esc(p.title)+'</a> <span class="dt">'+s+(p.hub_title?' · '+esc(p.hub_title):'')+'</span></li>'}).join('')+'</ul>'));
   var nw=await api('news_list',{limit:3});
   if(nw.ok&&nw.news.length){host.insertAdjacentHTML('afterbegin',box('Новости проекта',nw.news.map(function(n){return'<div class="news-i"><b>'+esc(n.title)+'</b> <span class="dt">'+dstr(n.created_at)+'</span><div>'+esc(n.body.length>240?n.body.slice(0,240)+'…':n.body)+'</div></div>'}).join('')+'<p><a href="#" data-page="news">Все новости</a></p>'));host.firstElementChild.style.gridColumn='1/-1'}
+  host.insertAdjacentHTML('beforeend','<div class="box" style="grid-column:1/-1"><div class="in">Мы в Telegram: <a href="https://t.me/scp_network" target="_blank" rel="noopener noreferrer">@SCP_NETWORK</a> (канал проекта) · <a href="https://t.me/scpnetworkbridge_bot" target="_blank" rel="noopener noreferrer">@scpnetworkbridge_bot</a> (уведомления сайта)</div></div>');
 }
 
 /* ===== Теги, поиск по тексту, закладки, новости ===== */
@@ -1623,6 +1632,21 @@ async function tagsAdmin(){
     return'<tr><td><a href="/t/'+encodeURIComponent(x.tag)+'" data-tag="'+esc(x.tag)+'">#'+esc(x.tag)+'</a>'+(x.pinned?' ★':'')+'</td><td>'+x.n+'</td><td>'+(x.official?'<span title="'+esc(x.note||'')+'">официальный'+(x.category?' · '+esc(x.category):'')+'</span>':x.pinned?'закреплён':'')+'</td><td><button class="mini" data-tg="'+(x.pinned?'unpin':'pin')+'" data-t="'+esc(x.tag)+'">'+(x.pinned?'Открепить':'Закрепить')+'</button> <button class="mini" data-tg="rename" data-t="'+esc(x.tag)+'">Переименовать</button> <button class="mini" data-tg="del" data-t="'+esc(x.tag)+'">Удалить везде</button></td></tr>'}).join('')+'</table></div>':'<p>Тегов пока нет.</p>';
   b.innerHTML=h;
 }
+async function statsView(){
+  var b=G();b.textContent='Загрузка…';var d=await api('stats');if(!d.ok){b.textContent='Ошибка: '+errText(d);return}
+  var ST={draft:'черновики',submitted:'на проверке у администратора',admin_approved:'ждут публикации',published:'опубликовано',admin_rejected:'отклонены администратором',lead_rejected:'отклонены руководителем'};
+  var RL={reader:'читатели',author:'авторы',admin:'администраторы',lead:'руководитель',leader:'руководитель'};
+  var U=d.users,A=d.articles,AC=d.activity;
+  function rows(o,map){var k=Object.keys(o||{});return k.length?k.map(function(x){return'<li>'+esc(map[x]||x)+': <b>'+o[x]+'</b></li>'}).join(''):'<li class="cm-hint">нет данных</li>'}
+  function box(t,x){return'<div class="box"><h2>'+t+'</h2><div class="in">'+x+'</div></div>'}
+  var pend=(U.by_status&&U.by_status.pending)||0;
+  b.innerHTML='<div class="home-live">'
+   +box('Заявки и пользователи','<p>Ждут решения: <b>'+pend+'</b>'+(pend?' · <a href="#" data-page="users">открыть</a>':'')+'</p><p>Всего пользователей: <b>'+U.total+'</b>, новых за неделю: <b>'+U.new_week+'</b></p><ul class="alist">'+rows(U.by_role,RL)+'</ul><p class="dt">Заблокировано или отклонено: '+((U.by_status&&U.by_status.rejected)||0)+'</p>')
+   +box('Статьи','<ul class="alist">'+rows(A.by_status,ST)+'</ul><p class="dt">Опубликовано за неделю: '+A.published_week+'</p>'+((A.by_status&&A.by_status.admin_approved)?'<p><a href="#" data-page="publish">Открыть очередь на публикацию</a></p>':''))
+   +box('Активность','<ul class="alist"><li>Комментарии: <b>'+AC.comments+'</b> (за неделю: '+AC.comments_week+')</li><li>Оценки: <b>'+AC.ratings+'</b> (за неделю: '+AC.ratings_week+')</li><li>Закладки: <b>'+AC.bookmarks+'</b></li><li>Жалобы без ответа: <b>'+d.open_reports+'</b>'+(d.open_reports?' · <a href="#" data-page="moderation">открыть</a>':'')+'</li><li>Новостей: '+d.news+', опросов: '+d.polls+'</li></ul>')
+   +box('Резервная копия','<p>Скачайте файл со всеми данными сайта: статьи с версиями, пользователи, комментарии, оценки, закладки, теги, новости, опросы, настройки бота и журнал. Картинки в файл не входят, их сохраняет скрипт backup.mjs.</p><p><button class="mini" data-bk="1">Скачать копию</button> <span class="cm-hint" id="bk-msg"></span></p><p class="cm-hint">В файле личные данные пользователей. Храните его только у себя и не выкладывайте в репозиторий.</p>')
+   +'</div>';
+}
 async function loadBookmarks(){
   var el=document.getElementById('bm-list');if(!el)return;
   var d=await api('bookmarks_list');el=document.getElementById('bm-list');if(!el)return;
@@ -1636,6 +1660,17 @@ async function newsView(){
    +(d.news.length?d.news.map(function(n){return'<div class="news-i"><b>'+esc(n.title)+'</b> <span class="dt">'+dstr(n.created_at)+'</span><div>'+linkify(n.body)+'</div>'+(L?'<p><button class="mini" data-nw="edit" data-id="'+n.id+'">Изменить</button> <button class="mini" data-nw="del" data-id="'+n.id+'">Удалить</button></p>':'')+'</div>'}).join(''):'<p>Новостей пока нет.</p>');
 }
 document.addEventListener('click',async function(e){
+  var cv=e.target.closest('[data-cv]');
+  if(cv){e.preventDefault();var cid=cv.dataset.id,cc=(window.CMS||[]).filter(function(x){return x.id===cid})[0];if(!cc)return;
+    var nv=Number(cv.dataset.cv);if(cc.my_vote===nv)nv=0;
+    var rv=await api('comment_vote',{id:cid,value:nv});if(!rv.ok){alert('Ошибка: '+errText(rv));return}
+    cc.score=rv.score;cc.my_vote=rv.my_vote;var sp=document.getElementById('cv-'+cid);if(sp)sp.outerHTML=cvHtml(cc).trim();return}
+  var bk=e.target.closest('[data-bk]');
+  if(bk){e.preventDefault();var bm=document.getElementById('bk-msg');bk.disabled=true;bm.textContent='Собираю данные…';
+    var rb=await api('backup');bk.disabled=false;if(!rb.ok){bm.textContent='Ошибка: '+errText(rb);return}
+    var bl=new Blob([JSON.stringify(rb)],{type:'application/json'}),la=document.createElement('a');la.href=URL.createObjectURL(bl);la.download='scpnetwork-backup-'+rb.created_at.slice(0,10)+'.json';document.body.appendChild(la);la.click();
+    setTimeout(function(){URL.revokeObjectURL(la.href);la.remove()},1500);
+    var er=Object.keys(rb.errors||{});bm.textContent='Готово: таблиц '+Object.keys(rb.tables).length+(er.length?'. Не выгружены: '+er.join(', ')+' (скорее всего, не выполнен нужный SQL).':'.');return}
   var qt=e.target.closest('[data-qt]');
   if(qt){e.preventDefault();var A=window.ART,bx=document.getElementById('atags-box');if(!A||!bx)return;var k2=qt.dataset.qt;
     if(k2==='edit'){bx.innerHTML='<div class="fm"><label>Теги (через запятую, до 10)</label><input id="qt-in" maxlength="300" value="'+esc((A.tags||[]).join(', '))+'"><button class="mini" data-qt="save">Сохранить</button> <button class="mini" data-qt="cancel">Отмена</button> <span class="cm-err" id="qt-msg"></span></div>'}
